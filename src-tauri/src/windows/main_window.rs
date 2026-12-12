@@ -1,8 +1,11 @@
-use tauri::{AppHandle, WebviewUrl, WebviewWindowBuilder};
+use tauri::{
+    AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent,
+    utils::config::BackgroundThrottlingPolicy,
+};
 
 use crate::media::BRIDGE_SCRIPT;
 
-const LABEL: &str = "main";
+pub const MAIN_WINDOW_LABEL: &str = "main";
 const YOUTUBE_MUSIC_URL: &str = "https://music.youtube.com";
 
 /// WKWebView's default user agent lacks the `Version/… Safari/…` suffix, which
@@ -13,6 +16,8 @@ const USER_AGENT: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleW
 /// The window that hosts YouTube Music.
 pub trait IMainWindow {
     fn create(&self) -> tauri::Result<()>;
+    /// Brings the window back from the tray.
+    fn show(&self) -> tauri::Result<()>;
 }
 
 pub struct MainWindow {
@@ -30,15 +35,35 @@ impl IMainWindow for MainWindow {
     /// store, so the session survives restarts.
     fn create(&self) -> tauri::Result<()> {
         let url = YOUTUBE_MUSIC_URL.parse().expect("valid URL");
-        let builder = WebviewWindowBuilder::new(&self.app, LABEL, WebviewUrl::External(url))
-            .title("Encore")
-            .inner_size(1200.0, 800.0)
-            .initialization_script(BRIDGE_SCRIPT);
+        let builder =
+            WebviewWindowBuilder::new(&self.app, MAIN_WINDOW_LABEL, WebviewUrl::External(url))
+                .title("Encore")
+                .inner_size(1200.0, 800.0)
+                // Keeps music playing while the window is hidden in the tray.
+                .background_throttling(BackgroundThrottlingPolicy::Disabled)
+                .initialization_script(BRIDGE_SCRIPT);
 
         #[cfg(target_os = "macos")]
         let builder = builder.user_agent(USER_AGENT);
 
-        builder.build()?;
+        let window = builder.build()?;
+        let hidden = window.clone();
+        window.on_window_event(move |event| {
+            if let WindowEvent::CloseRequested { api, .. } = event
+                && hidden.hide().is_ok()
+            {
+                api.prevent_close();
+            }
+        });
+        Ok(())
+    }
+
+    fn show(&self) -> tauri::Result<()> {
+        if let Some(window) = self.app.get_webview_window(MAIN_WINDOW_LABEL) {
+            window.show()?;
+            window.unminimize()?;
+            window.set_focus()?;
+        }
         Ok(())
     }
 }
