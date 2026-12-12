@@ -19,7 +19,7 @@ Encore, YouTube Music için hafif, çapraz platform bir masaüstü istemcisidir.
 
 - [x] Temel dosyalar (readme dosyaları, lisans, gitignore)
 - [x] Proje iskeleti (Tauri v2 + React + Vite + TypeScript)
-- [ ] Kalıcı oturumlu YouTube Music webview'i
+- [x] Kalıcı oturumlu YouTube Music webview'i
 - [ ] Kalıcı pencere boyutu ve konumu
 - [ ] Medya tuşları ve sistem medya kontrolleri
 - [ ] Oynatma kontrolleri olan sistem tepsisi

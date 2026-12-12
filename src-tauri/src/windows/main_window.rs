@@ -1,0 +1,41 @@
+use tauri::{AppHandle, WebviewUrl, WebviewWindowBuilder};
+
+const LABEL: &str = "main";
+const YOUTUBE_MUSIC_URL: &str = "https://music.youtube.com";
+
+/// WKWebView's default user agent lacks the `Version/… Safari/…` suffix, which
+/// makes Google reject sign-in and YouTube Music report an unsupported browser.
+#[cfg(target_os = "macos")]
+const USER_AGENT: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
+
+/// The window that hosts YouTube Music.
+pub trait IMainWindow {
+    fn create(&self) -> tauri::Result<()>;
+}
+
+pub struct MainWindow {
+    app: AppHandle,
+}
+
+impl MainWindow {
+    pub fn new(app: AppHandle) -> Self {
+        Self { app }
+    }
+}
+
+impl IMainWindow for MainWindow {
+    /// Cookies and site data live in the platform webview's default on-disk
+    /// store, so the session survives restarts.
+    fn create(&self) -> tauri::Result<()> {
+        let url = YOUTUBE_MUSIC_URL.parse().expect("valid URL");
+        let builder = WebviewWindowBuilder::new(&self.app, LABEL, WebviewUrl::External(url))
+            .title("Encore")
+            .inner_size(1200.0, 800.0);
+
+        #[cfg(target_os = "macos")]
+        let builder = builder.user_agent(USER_AGENT);
+
+        builder.build()?;
+        Ok(())
+    }
+}
