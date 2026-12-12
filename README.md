@@ -20,7 +20,7 @@ Encore is a lightweight, cross-platform desktop client for YouTube Music.
 - [x] Base files (readme files, license, gitignore)
 - [x] Project scaffold (Tauri v2 + React + Vite + TypeScript)
 - [x] YouTube Music webview with a persistent session
-- [ ] Persistent window size and position
+- [x] Persistent window size and position
 - [ ] Media keys and system media controls
 - [ ] System tray with playback controls
 - [ ] Track change notifications
