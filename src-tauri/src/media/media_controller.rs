@@ -12,9 +12,10 @@ pub trait IPlaybackListener: Send + Sync {
 
 /// Tracks and controls what the YouTube Music page is playing.
 pub trait IMediaController: Send + Sync {
-    fn playback(&self) -> Playback;
     fn update(&self, playback: Playback);
     fn subscribe(&self, listener: Arc<dyn IPlaybackListener>);
+    /// Repeats the last update, for listeners whose settings have changed.
+    fn refresh(&self);
     fn send(&self, command: PlayerCommand) -> tauri::Result<()>;
 }
 
@@ -35,10 +36,6 @@ impl MediaController {
 }
 
 impl IMediaController for MediaController {
-    fn playback(&self) -> Playback {
-        self.playback.lock().unwrap().clone()
-    }
-
     fn update(&self, playback: Playback) {
         *self.playback.lock().unwrap() = playback.clone();
         for listener in self.listeners.lock().unwrap().iter() {
@@ -48,6 +45,11 @@ impl IMediaController for MediaController {
 
     fn subscribe(&self, listener: Arc<dyn IPlaybackListener>) {
         self.listeners.lock().unwrap().push(listener);
+    }
+
+    fn refresh(&self) {
+        let playback = self.playback.lock().unwrap().clone();
+        self.update(playback);
     }
 
     fn send(&self, command: PlayerCommand) -> tauri::Result<()> {

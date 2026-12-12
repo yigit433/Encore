@@ -57,6 +57,10 @@ mod tests {
     struct FakeSettings(bool);
 
     impl ISettingsStore for FakeSettings {
+        fn set(&self, _: Settings) -> std::io::Result<()> {
+            unreachable!()
+        }
+
         fn get(&self) -> Settings {
             Settings {
                 notifications: self.0,
@@ -75,7 +79,7 @@ mod tests {
                 duration,
             }),
             playing: true,
-            position: 0.0,
+            ..Playback::default()
         }
     }
 

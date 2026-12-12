@@ -4,7 +4,7 @@ use std::{
         mpsc::{self, Receiver, RecvTimeoutError, Sender},
     },
     thread,
-    time::{Duration, SystemTime},
+    time::Duration,
 };
 
 use discord_rich_presence::{DiscordIpc, DiscordIpcClient, error::Error};
@@ -39,8 +39,8 @@ impl DiscordPresence {
 
 impl IPlaybackListener for DiscordPresence {
     fn on_playback(&self, playback: &Playback) {
-        let presence = Presence::from_playback(playback, SystemTime::now())
-            .filter(|_| self.settings.get().discord_presence);
+        let presence =
+            Presence::from_playback(playback).filter(|_| self.settings.get().discord_presence);
         // Sending only fails if the worker is gone, and then there is nobody to tell.
         let _ = self.sender.send(presence);
     }

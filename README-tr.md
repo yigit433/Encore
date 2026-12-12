@@ -25,7 +25,7 @@ Encore, YouTube Music için hafif, çapraz platform bir masaüstü istemcisidir.
 - [x] Oynatma kontrolleri olan sistem tepsisi
 - [x] Şarkı değişim bildirimi
 - [x] Discord Rich Presence
-- [ ] Ayarlar penceresi
+- [x] Ayarlar penceresi
 - [ ] Otomatik güncelleme
 - [ ] CI/CD: çapraz platform derleme ve yayınlama
 

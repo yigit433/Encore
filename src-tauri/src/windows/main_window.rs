@@ -3,7 +3,8 @@ use tauri::{
     utils::config::BackgroundThrottlingPolicy,
 };
 
-use crate::media::BRIDGE_SCRIPT;
+use crate::{media::BRIDGE_SCRIPT, settings::ISettingsStore};
+use std::sync::Arc;
 
 pub const MAIN_WINDOW_LABEL: &str = "main";
 const YOUTUBE_MUSIC_URL: &str = "https://music.youtube.com";
@@ -47,12 +48,17 @@ impl IMainWindow for MainWindow {
         let builder = builder.user_agent(USER_AGENT);
 
         let window = builder.build()?;
-        let hidden = window.clone();
+        let closing = window.clone();
         window.on_window_event(move |event| {
-            if let WindowEvent::CloseRequested { api, .. } = event
-                && hidden.hide().is_ok()
-            {
+            let WindowEvent::CloseRequested { api, .. } = event else {
+                return;
+            };
+            let settings = closing.state::<Arc<dyn ISettingsStore>>().get();
+            if settings.close_to_tray && closing.hide().is_ok() {
                 api.prevent_close();
+            } else {
+                // The settings window must not keep the app alive on its own.
+                closing.app_handle().exit(0);
             }
         });
         Ok(())

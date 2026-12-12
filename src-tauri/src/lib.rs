@@ -19,7 +19,16 @@ use windows::{IMainWindow, IWindowState, MainWindow, WindowState};
 pub fn run() {
     tauri::Builder::default()
         .plugin(WindowState.plugin())
-        .invoke_handler(tauri::generate_handler![media::commands::report_playback])
+        .plugin(
+            tauri_plugin_autostart::Builder::new()
+                .app_name("Encore")
+                .build(),
+        )
+        .invoke_handler(tauri::generate_handler![
+            media::commands::report_playback,
+            settings::commands::get_settings,
+            settings::commands::update_settings,
+        ])
         .setup(setup)
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
@@ -32,7 +41,8 @@ fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     app.manage(media.clone());
 
     let settings_path = app.path().app_config_dir()?.join("settings.json");
-    let settings: Arc<dyn ISettingsStore> = Arc::new(SettingsStore::load(&settings_path));
+    let settings: Arc<dyn ISettingsStore> = Arc::new(SettingsStore::load(settings_path));
+    app.manage(settings.clone());
 
     let notifier = Arc::new(Notifier::new(handle.clone()));
     media.subscribe(Arc::new(TrackChangeListener::new(

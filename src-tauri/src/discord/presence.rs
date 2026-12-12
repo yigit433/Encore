@@ -1,4 +1,4 @@
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, UNIX_EPOCH};
 
 use discord_rich_presence::activity::{
     Activity, ActivityType, Assets, StatusDisplayType, Timestamps,
@@ -21,10 +21,11 @@ pub struct Presence {
 
 impl Presence {
     /// Returns `None` when nothing is playing.
-    pub fn from_playback(playback: &Playback, now: SystemTime) -> Option<Self> {
+    pub fn from_playback(playback: &Playback) -> Option<Self> {
         let track = playback.track.clone().filter(|_| playback.playing)?;
         let position = Duration::try_from_secs_f64(playback.position).unwrap_or_default();
-        let started_at = now
+        let started_at = playback
+            .reported_at
             .duration_since(UNIX_EPOCH)
             .unwrap_or_default()
             .saturating_sub(position);
@@ -86,21 +87,18 @@ mod tests {
             }),
             playing,
             position: 30.0,
+            reported_at: UNIX_EPOCH + Duration::from_secs(1000),
         }
     }
 
     #[test]
     fn is_empty_while_paused() {
-        assert_eq!(
-            Presence::from_playback(&playback("Song", false), UNIX_EPOCH),
-            None
-        );
+        assert_eq!(Presence::from_playback(&playback("Song", false)), None);
     }
 
     #[test]
     fn spans_the_whole_track() {
-        let now = UNIX_EPOCH + Duration::from_secs(1000);
-        let presence = Presence::from_playback(&playback("Song", true), now).unwrap();
+        let presence = Presence::from_playback(&playback("Song", true)).unwrap();
         let activity = serde_json::to_value(presence.activity()).unwrap();
         assert_eq!(activity["timestamps"]["start"], 970_000);
         assert_eq!(activity["timestamps"]["end"], 1_170_000);
