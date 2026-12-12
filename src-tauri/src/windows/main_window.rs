@@ -1,5 +1,7 @@
 use tauri::{AppHandle, WebviewUrl, WebviewWindowBuilder};
 
+use crate::media::BRIDGE_SCRIPT;
+
 const LABEL: &str = "main";
 const YOUTUBE_MUSIC_URL: &str = "https://music.youtube.com";
 
@@ -30,7 +32,8 @@ impl IMainWindow for MainWindow {
         let url = YOUTUBE_MUSIC_URL.parse().expect("valid URL");
         let builder = WebviewWindowBuilder::new(&self.app, LABEL, WebviewUrl::External(url))
             .title("Encore")
-            .inner_size(1200.0, 800.0);
+            .inner_size(1200.0, 800.0)
+            .initialization_script(BRIDGE_SCRIPT);
 
         #[cfg(target_os = "macos")]
         let builder = builder.user_agent(USER_AGENT);

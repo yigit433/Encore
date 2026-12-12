@@ -1,0 +1,22 @@
+use serde::Deserialize;
+
+#[derive(Clone, Debug, PartialEq, Deserialize)]
+pub struct Track {
+    pub title: String,
+    pub artist: String,
+    pub album: String,
+    /// Cover image URL.
+    pub artwork: Option<String>,
+    /// Length in seconds, once the player knows it.
+    pub duration: Option<f64>,
+}
+
+/// A snapshot of the player, as reported by the page.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+pub struct Playback {
+    /// `None` when nothing is loaded or an ad is playing.
+    pub track: Option<Track>,
+    pub playing: bool,
+    /// Seconds into the track when the snapshot was taken.
+    pub position: f64,
+}
