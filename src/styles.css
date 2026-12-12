@@ -51,7 +51,7 @@ footer {
   flex: none;
   width: 18px;
   height: 18px;
-  accent-color: #e1002d;
+  accent-color: #2e8b57;
 }
 
 [role="alert"] {
@@ -60,4 +60,61 @@ footer {
 
 footer {
   margin-top: 16px;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 20px;
+  text-align: center;
+  cursor: default;
+}
+
+.about img {
+  width: 120px;
+  height: 120px;
+}
+
+.about h1 {
+  margin: 4px 0 0;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.about p {
+  margin: 14px 0 0;
+}
+
+.about .about-version {
+  min-height: 1.4em;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.about nav {
+  display: flex;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.about button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: light-dark(#1f7a4d, #a9e5a0);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.about button:hover {
+  text-decoration: underline;
+}
+
+.about footer {
+  margin-top: 26px;
+  font-size: 11px;
+  line-height: 1.6;
 }

@@ -1,4 +1,6 @@
-use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, async_runtime};
+use tauri::AppHandle;
+
+use super::page_window::PageWindow;
 
 pub const SETTINGS_WINDOW_LABEL: &str = "settings";
 
@@ -16,30 +18,16 @@ impl SettingsWindow {
     pub fn new(app: AppHandle) -> Self {
         Self { app }
     }
-
-    fn show(app: &AppHandle) -> tauri::Result<()> {
-        if let Some(window) = app.get_webview_window(SETTINGS_WINDOW_LABEL) {
-            window.unminimize()?;
-            return window.set_focus();
-        }
-        WebviewWindowBuilder::new(app, SETTINGS_WINDOW_LABEL, WebviewUrl::default())
-            .title("Encore Settings")
-            .inner_size(460.0, 430.0)
-            .resizable(false)
-            .maximizable(false)
-            .build()?;
-        Ok(())
-    }
 }
 
 impl ISettingsWindow for SettingsWindow {
     fn open(&self) {
-        let app = self.app.clone();
-        // Creating a window inside an event handler deadlocks on Windows.
-        async_runtime::spawn(async move {
-            if let Err(error) = Self::show(&app) {
-                eprintln!("failed to open the settings window: {error}");
-            }
-        });
+        PageWindow {
+            label: SETTINGS_WINDOW_LABEL,
+            title: "Encore Settings",
+            size: (460.0, 430.0),
+            title_visible: true,
+        }
+        .open(self.app.clone());
     }
 }

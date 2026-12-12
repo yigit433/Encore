@@ -1,5 +1,7 @@
 mod discord;
 mod media;
+#[cfg(target_os = "macos")]
+mod menu;
 mod notifications;
 mod settings;
 mod tray;
@@ -22,6 +24,12 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(WindowState.plugin())
         .plugin(tauri_plugin_dialog::init())
+        .plugin(
+            // Its click handler would also run in the YouTube Music page.
+            tauri_plugin_opener::Builder::new()
+                .open_js_links_on_click(false)
+                .build(),
+        )
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(
             tauri_plugin_autostart::Builder::new()
@@ -57,6 +65,8 @@ fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
         media.subscribe(Arc::new(discord));
     }
 
+    #[cfg(target_os = "macos")]
+    menu::IAppMenu::create(&menu::AppMenu::new(handle.clone()))?;
     TrayController::new(handle.clone(), media).create()?;
     MainWindow::new(handle.clone()).create()?;
 

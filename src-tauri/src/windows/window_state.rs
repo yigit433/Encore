@@ -1,7 +1,7 @@
 use tauri::{Runtime, plugin::TauriPlugin};
 use tauri_plugin_window_state::{Builder, StateFlags};
 
-use super::settings_window::SETTINGS_WINDOW_LABEL;
+use super::{about_window::ABOUT_WINDOW_LABEL, settings_window::SETTINGS_WINDOW_LABEL};
 
 /// Persists the main window's geometry between launches.
 pub trait IWindowState {
@@ -21,7 +21,7 @@ impl IWindowState for WindowState {
     fn plugin<R: Runtime>(&self) -> TauriPlugin<R> {
         Builder::default()
             .with_state_flags(Self::flags())
-            .with_denylist(&[SETTINGS_WINDOW_LABEL])
+            .with_denylist(&[SETTINGS_WINDOW_LABEL, ABOUT_WINDOW_LABEL])
             .build()
     }
 }

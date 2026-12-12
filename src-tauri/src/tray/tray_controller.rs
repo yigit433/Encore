@@ -8,7 +8,9 @@ use tauri::{
 
 use crate::{
     media::{IMediaController, PlayerCommand},
-    windows::{IMainWindow, ISettingsWindow, MainWindow, SettingsWindow},
+    windows::{
+        AboutWindow, IAboutWindow, IMainWindow, ISettingsWindow, MainWindow, SettingsWindow,
+    },
 };
 
 const PLAY_PAUSE: &str = "play_pause";
@@ -16,6 +18,7 @@ const NEXT: &str = "next";
 const PREVIOUS: &str = "previous";
 const SHOW: &str = "show";
 const SETTINGS: &str = "settings";
+const ABOUT: &str = "about";
 const QUIT: &str = "quit";
 
 /// The system tray icon and its menu.
@@ -43,6 +46,10 @@ impl TrayController {
                 SettingsWindow::new(app.clone()).open();
                 Ok(())
             }
+            ABOUT => {
+                AboutWindow::new(app.clone()).open();
+                Ok(())
+            }
             QUIT => {
                 app.exit(0);
                 Ok(())
@@ -66,6 +73,7 @@ impl ITrayController for TrayController {
             .separator()
             .item(&item(SHOW, "Show Encore")?)
             .item(&item(SETTINGS, "Settings…")?)
+            .item(&item(ABOUT, "About Encore")?)
             .item(&item(QUIT, "Quit")?)
             .build()?;
 
