@@ -14,22 +14,23 @@
   style.textContent = `
     #encore-splash {
       position: fixed; inset: 0; z-index: 2147483647;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-      background: linear-gradient(#3B1D5E, #1B0E33);
-      color: #FFF3E0; font: 14px/1.4 system-ui, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+      background: #030303; color: #AAA; font: 14px/1.4 system-ui, sans-serif;
       transition: opacity ${FADE}ms;
     }
-    #encore-splash svg { width: 112px; height: 144px; }
-    #encore-splash circle { animation: encore-beat 1.2s ease-in-out infinite; }
-    #encore-splash circle + circle { animation-delay: .3s; }
-    #encore-splash div { height: 60px; text-align: center; visibility: hidden; }
-    #encore-splash p { margin: 0 0 12px; }
-    #encore-splash button {
-      padding: 6px 16px; border: 0; border-radius: 8px;
-      background: #FFB238; color: #1B0E33; font: inherit; font-weight: 600;
+    /* The note swings like a metronome. */
+    #encore-splash svg {
+      height: 96px; transform-origin: 36% 100%;
+      animation: encore-swing .6s ease-in-out infinite alternate;
     }
-    @keyframes encore-beat { 50% { opacity: .25; } }
-    @media (prefers-reduced-motion: reduce) { #encore-splash circle { animation: none; } }
+    #encore-splash div { height: 72px; text-align: center; visibility: hidden; }
+    #encore-splash p { margin: 0 0 16px; }
+    #encore-splash button {
+      padding: 8px 16px; border: 0; border-radius: 18px;
+      background: #FFF; color: #030303; font: inherit; font-weight: 500;
+    }
+    @keyframes encore-swing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+    @media (prefers-reduced-motion: reduce) { #encore-splash svg { animation: none; } }
   `;
 
   // Built node by node, because YouTube Music forbids setting HTML from strings.
@@ -44,13 +45,17 @@
   splash.id = "encore-splash";
 
   // Same shapes as assets/logo.svg.
-  const logo = element(splash, "svg", { viewBox: "316 252 392 520", "aria-label": "Loading" });
+  const logo = element(splash, "svg", { viewBox: "285 230 426 541", "aria-label": "Loading" });
   element(logo, "path", {
-    fill: "#FFF3E0",
-    d: "M338 252H686a22 22 0 0 1 22 22V322a22 22 0 0 1 -22 22H444V466H500a22 22 0 0 1 22 22V536a22 22 0 0 1 -22 22H444V680H686a22 22 0 0 1 22 22V750a22 22 0 0 1 -22 22H338a22 22 0 0 1 -22 -22V274a22 22 0 0 1 22 -22Z",
+    fill: "none",
+    stroke: "#A9E5A0",
+    "stroke-width": 62,
+    d: "M564 616A124 124 0 1 0 528 704M330 616H590",
   });
-  element(logo, "circle", { cx: 652, cy: 428, r: 56, fill: "#FFB238" });
-  element(logo, "circle", { cx: 652, cy: 596, r: 56, fill: "#FFB238" });
+  element(logo, "path", {
+    fill: "#A9E5A0",
+    d: "M533 230h62c0 110 136 130 112 290-12-76-62-104-112-112v239h-62z",
+  });
 
   const slow = document.createElement("div");
   const message = document.createElement("p");

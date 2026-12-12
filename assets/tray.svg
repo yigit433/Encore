@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="212 212 600 600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="208 211 580 580">
   <!-- Template image for the macOS menu bar, which tints it to match. -->
-  <path d="M338 252H686a22 22 0 0 1 22 22V322a22 22 0 0 1 -22 22H444V466H500a22 22 0 0 1 22 22V536a22 22 0 0 1 -22 22H444V680H686a22 22 0 0 1 22 22V750a22 22 0 0 1 -22 22H338a22 22 0 0 1 -22 -22V274a22 22 0 0 1 22 -22Z"/>
-  <g fill="#000">
-    <circle cx="652" cy="428" r="56"/>
-    <circle cx="652" cy="596" r="56"/>
-  </g>
+  <path fill="none" stroke="#000" stroke-width="62" d="M564 616A124 124 0 1 0 528 704M330 616H590"/>
+  <path d="M533 230h62c0 110 136 130 112 290-12-76-62-104-112-112v239h-62z"/>
 </svg>

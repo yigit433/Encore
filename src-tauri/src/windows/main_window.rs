@@ -10,8 +10,8 @@ pub const MAIN_WINDOW_LABEL: &str = "main";
 /// Local page that shows the loading screen and moves on to YouTube Music.
 const LOADING_PAGE: &str = "loading.html";
 const SPLASH_SCRIPT: &str = include_str!("splash.js");
-/// Top color of the loading screen, so the window never flashes white.
-const BACKGROUND: Color = Color(0x3B, 0x1D, 0x5E, 0xFF);
+/// Background of the loading screen and YouTube Music, so the window never flashes white.
+const BACKGROUND: Color = Color(0x03, 0x03, 0x03, 0xFF);
 
 /// WKWebView's default user agent lacks the `Version/… Safari/…` suffix, which
 /// makes Google reject sign-in and YouTube Music report an unsupported browser.
