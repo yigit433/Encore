@@ -1,3 +1,4 @@
+mod discord;
 mod media;
 mod notifications;
 mod settings;
@@ -6,6 +7,7 @@ mod windows;
 
 use std::sync::Arc;
 
+use discord::DiscordPresence;
 use media::{IMediaController, MediaController};
 use notifications::{Notifier, TrackChangeListener};
 use settings::{ISettingsStore, SettingsStore};
@@ -33,7 +35,13 @@ fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     let settings: Arc<dyn ISettingsStore> = Arc::new(SettingsStore::load(&settings_path));
 
     let notifier = Arc::new(Notifier::new(handle.clone()));
-    media.subscribe(Arc::new(TrackChangeListener::new(notifier, settings)));
+    media.subscribe(Arc::new(TrackChangeListener::new(
+        notifier,
+        settings.clone(),
+    )));
+    if let Some(discord) = DiscordPresence::new(settings) {
+        media.subscribe(Arc::new(discord));
+    }
 
     TrayController::new(handle.clone(), media).create()?;
     MainWindow::new(handle.clone()).create()?;

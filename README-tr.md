@@ -24,10 +24,21 @@ Encore, YouTube Music için hafif, çapraz platform bir masaüstü istemcisidir.
 - [x] Medya tuşları ve sistem medya kontrolleri
 - [x] Oynatma kontrolleri olan sistem tepsisi
 - [x] Şarkı değişim bildirimi
-- [ ] Discord Rich Presence
+- [x] Discord Rich Presence
 - [ ] Ayarlar penceresi
 - [ ] Otomatik güncelleme
 - [ ] CI/CD: çapraz platform derleme ve yayınlama
+
+## Geliştirme
+
+[Bun](https://bun.sh), [Rust](https://rustup.rs) ve [Tauri ön gereksinimleri](https://tauri.app/start/prerequisites/) gerekir.
+
+```sh
+bun install
+bun run tauri dev
+```
+
+Discord Rich Presence için derleme sırasında `ENCORE_DISCORD_CLIENT_ID` ortam değişkeninde bir [Discord uygulamasının](https://discord.com/developers/applications) ID'si bulunmalıdır. Değişken yoksa özellik kapalı kalır.
 
 ## Lisans
 

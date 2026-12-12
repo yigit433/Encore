@@ -24,10 +24,21 @@ Encore is a lightweight, cross-platform desktop client for YouTube Music.
 - [x] Media keys and system media controls
 - [x] System tray with playback controls
 - [x] Track change notifications
-- [ ] Discord Rich Presence
+- [x] Discord Rich Presence
 - [ ] Settings window
 - [ ] Auto updater
 - [ ] CI/CD: cross-platform build and release
+
+## Development
+
+Requires [Bun](https://bun.sh), [Rust](https://rustup.rs) and the [Tauri prerequisites](https://tauri.app/start/prerequisites/).
+
+```sh
+bun install
+bun run tauri dev
+```
+
+Discord Rich Presence needs the ID of a [Discord application](https://discord.com/developers/applications) at build time, in the `ENCORE_DISCORD_CLIENT_ID` environment variable. Without it the feature stays off.
 
 ## License
 

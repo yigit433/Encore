@@ -7,12 +7,14 @@ use serde::Deserialize;
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
     pub notifications: bool,
+    pub discord_presence: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
         Self {
             notifications: true,
+            discord_presence: true,
         }
     }
 }

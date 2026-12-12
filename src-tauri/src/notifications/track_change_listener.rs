@@ -60,6 +60,7 @@ mod tests {
         fn get(&self) -> Settings {
             Settings {
                 notifications: self.0,
+                ..Settings::default()
             }
         }
     }
