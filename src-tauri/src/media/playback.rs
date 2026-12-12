@@ -11,6 +11,13 @@ pub struct Track {
     pub duration: Option<f64>,
 }
 
+impl Track {
+    /// Whether both describe the same song, ignoring details that load late.
+    pub fn is_same_song(&self, other: &Track) -> bool {
+        self.title == other.title && self.artist == other.artist
+    }
+}
+
 /// A snapshot of the player, as reported by the page.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 pub struct Playback {

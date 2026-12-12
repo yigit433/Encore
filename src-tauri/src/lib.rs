@@ -1,10 +1,14 @@
 mod media;
+mod notifications;
+mod settings;
 mod tray;
 mod windows;
 
 use std::sync::Arc;
 
 use media::{IMediaController, MediaController};
+use notifications::{Notifier, TrackChangeListener};
+use settings::{ISettingsStore, SettingsStore};
 use tauri::{App, AppHandle, Manager, RunEvent};
 use tray::{ITrayController, TrayController};
 use windows::{IMainWindow, IWindowState, MainWindow, WindowState};
@@ -24,6 +28,12 @@ fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     let handle = app.handle();
     let media: Arc<dyn IMediaController> = Arc::new(MediaController::new(handle.clone()));
     app.manage(media.clone());
+
+    let settings_path = app.path().app_config_dir()?.join("settings.json");
+    let settings: Arc<dyn ISettingsStore> = Arc::new(SettingsStore::load(&settings_path));
+
+    let notifier = Arc::new(Notifier::new(handle.clone()));
+    media.subscribe(Arc::new(TrackChangeListener::new(notifier, settings)));
 
     TrayController::new(handle.clone(), media).create()?;
     MainWindow::new(handle.clone()).create()?;

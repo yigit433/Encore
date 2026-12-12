@@ -23,7 +23,7 @@ Encore is a lightweight, cross-platform desktop client for YouTube Music.
 - [x] Persistent window size and position
 - [x] Media keys and system media controls
 - [x] System tray with playback controls
-- [ ] Track change notifications
+- [x] Track change notifications
 - [ ] Discord Rich Presence
 - [ ] Settings window
 - [ ] Auto updater
