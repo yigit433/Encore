@@ -3,6 +3,7 @@ mod media;
 mod notifications;
 mod settings;
 mod tray;
+mod updates;
 mod windows;
 
 use std::sync::Arc;
@@ -13,12 +14,15 @@ use notifications::{Notifier, TrackChangeListener};
 use settings::{ISettingsStore, SettingsStore};
 use tauri::{App, AppHandle, Manager, RunEvent};
 use tray::{ITrayController, TrayController};
+use updates::{IUpdateChecker, UpdateChecker};
 use windows::{IMainWindow, IWindowState, MainWindow, WindowState};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(WindowState.plugin())
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(
             tauri_plugin_autostart::Builder::new()
                 .app_name("Encore")
@@ -55,6 +59,10 @@ fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
 
     TrayController::new(handle.clone(), media).create()?;
     MainWindow::new(handle.clone()).create()?;
+
+    if !tauri::is_dev() {
+        UpdateChecker::new(handle.clone()).check();
+    }
     Ok(())
 }
 

@@ -25,5 +25,13 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlFN0YwQ0NGMEVEMTY1Q0UKUldUT1pkRU96d3gvbnNSRncrVDUyUjF1NVVzWmFMQjdaVnVPdEdGNnFNdWpRNWo1ellVT2FUMy8K",
+      "endpoints": [
+        "https://github.com/yigit433/encore/releases/latest/download/latest.json"
+      ]
+    }
   }
 }
