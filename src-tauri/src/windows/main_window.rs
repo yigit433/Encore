@@ -1,13 +1,17 @@
 use tauri::{
     AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent,
-    utils::config::BackgroundThrottlingPolicy,
+    utils::config::BackgroundThrottlingPolicy, window::Color,
 };
 
 use crate::{media::BRIDGE_SCRIPT, settings::ISettingsStore};
 use std::sync::Arc;
 
 pub const MAIN_WINDOW_LABEL: &str = "main";
-const YOUTUBE_MUSIC_URL: &str = "https://music.youtube.com";
+/// Local page that shows the loading screen and moves on to YouTube Music.
+const LOADING_PAGE: &str = "loading.html";
+const SPLASH_SCRIPT: &str = include_str!("splash.js");
+/// Top color of the loading screen, so the window never flashes white.
+const BACKGROUND: Color = Color(0x3B, 0x1D, 0x5E, 0xFF);
 
 /// WKWebView's default user agent lacks the `Version/… Safari/…` suffix, which
 /// makes Google reject sign-in and YouTube Music report an unsupported browser.
@@ -35,14 +39,15 @@ impl IMainWindow for MainWindow {
     /// Cookies and site data live in the platform webview's default on-disk
     /// store, so the session survives restarts.
     fn create(&self) -> tauri::Result<()> {
-        let url = YOUTUBE_MUSIC_URL.parse().expect("valid URL");
-        let builder =
-            WebviewWindowBuilder::new(&self.app, MAIN_WINDOW_LABEL, WebviewUrl::External(url))
-                .title("Encore")
-                .inner_size(1200.0, 800.0)
-                // Keeps music playing while the window is hidden in the tray.
-                .background_throttling(BackgroundThrottlingPolicy::Disabled)
-                .initialization_script(BRIDGE_SCRIPT);
+        let url = WebviewUrl::App(LOADING_PAGE.into());
+        let builder = WebviewWindowBuilder::new(&self.app, MAIN_WINDOW_LABEL, url)
+            .title("Encore")
+            .inner_size(1200.0, 800.0)
+            .background_color(BACKGROUND)
+            // Keeps music playing while the window is hidden in the tray.
+            .background_throttling(BackgroundThrottlingPolicy::Disabled)
+            .initialization_script(SPLASH_SCRIPT)
+            .initialization_script(BRIDGE_SCRIPT);
 
         #[cfg(target_os = "macos")]
         let builder = builder.user_agent(USER_AGENT);

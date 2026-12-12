@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Encore</title>
+  </head>
+  <body>
+    <!-- First page of the main window. The loading screen itself comes from
+         splash.js, which also covers YouTube Music until it is ready. -->
+    <script>
+      const open = () => location.replace("https://music.youtube.com");
+      open();
+      addEventListener("online", open);
+    </script>
+  </body>
+</html>
