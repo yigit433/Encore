@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Source of banner.png: a 1200x630 page captured at 2x. The player is a drawing with made-up music. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #0B3325; color: #F1F7EC; font-family: "Avenir Next", sans-serif; }
+  .staff { position: absolute; left: 0; top: 0; }
+
+  .copy { position: absolute; left: 76px; top: 92px; width: 520px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; letter-spacing: -.02em; }
+  .brand img { width: 68px; margin: -7px; }
+  h1 { margin-top: 40px; font-size: 54px; line-height: 1.04; font-weight: 700; letter-spacing: -.035em; }
+  h1 em { font-style: normal; color: #A9E5A0; }
+  .sub { margin-top: 22px; font-size: 19px; line-height: 1.42; font-weight: 500; color: #B4CDBD; }
+  .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; width: 430px; }
+  .tags span { padding: 7px 15px; border-radius: 18px; background: #164A36; font-size: 14.5px; font-weight: 500; }
+  .foot { position: absolute; left: 76px; bottom: 36px; font-size: 14px; font-weight: 500; color: #8FB09D; }
+  .foot b { color: #D5E6D8; font-weight: 600; }
+
+  .stage { position: absolute; left: 636px; top: 56px; transform: rotate(1.6deg) skewX(-2deg); transform-origin: 0 0; font-family: system-ui, sans-serif; }
+  .window { position: absolute; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff1f, 0 24px 60px #00140c99; }
+  .lights { display: flex; gap: 8px; }
+  .lights i { width: 11px; height: 11px; border-radius: 50%; background: #6b6f6c; }
+
+  .player { width: 800px; height: 600px; background: #0A0B0A; color: #fff; }
+  .player > .lights { position: absolute; left: 14px; top: 14px; }
+  nav { position: absolute; left: 0; top: 0; width: 138px; height: 100%; padding: 50px 10px; border-right: 1px solid #1d201e; font-size: 13px; font-weight: 500; }
+  nav p { padding: 9px 12px; border-radius: 8px; color: #b7bbb8; }
+  nav p:first-child { background: #1f2320; color: #fff; }
+  .library { position: absolute; left: 162px; top: 46px; }
+  .library h2 { font-size: 21px; letter-spacing: -.02em; margin-bottom: 14px; }
+  .row { display: flex; gap: 16px; margin-bottom: 24px; }
+  .row svg { display: block; width: 124px; height: 124px; border-radius: 6px; margin-bottom: 9px; }
+  .row b { display: block; font-size: 13px; font-weight: 600; }
+  .row small { font-size: 12px; color: #9a9f9b; }
+
+  .settings { left: 150px; top: 262px; width: 350px; background: #1c1c1c; color: #f2f2f2; font-size: 12.5px; line-height: 1.4; }
+  .bar { position: relative; height: 30px; background: #2a2a2a; text-align: center; line-height: 30px; font-weight: 600; color: #cfcfcf; }
+  .bar .lights { position: absolute; left: 11px; top: 10px; }
+  .bar .lights i { width: 10px; height: 10px; }
+  .settings main { padding: 15px 19px 14px; }
+  .settings h3 { font-size: 17px; margin-bottom: 3px; }
+  .set { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #333; }
+  .set b { display: block; font-weight: 600; }
+  .set small { font-size: 11px; color: #a0a0a0; }
+  .set i { flex: none; width: 15px; height: 15px; border-radius: 4px; background: #e1002d url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15"><path d="M4 7.8l2.4 2.4L11 5" fill="none" stroke="white" stroke-width="1.8"/></svg>'); }
+  .set i.off { background: #4a4a4a; }
+</style>
+
+<!-- Five staff lines running behind everything. -->
+<svg class="staff" width="1200" height="630" fill="none" stroke="#14442F" stroke-width="2">
+  <path d="M0 470C300 600 520 380 1200 60M0 496C300 626 520 406 1200 86M0 522C300 652 520 432 1200 112M0 548C300 678 520 458 1200 138M0 574C300 704 520 484 1200 164"/>
+</svg>
+
+<div class="copy">
+  <div class="brand"><img src="logo.svg" alt="">Encore</div>
+  <h1>YouTube Music,<br><em>out of the browser</em></h1>
+  <p class="sub">A lightweight desktop app that keeps playing<br>in the tray and answers to your media keys.</p>
+  <div class="tags"><span>System media controls</span><span>Tray playback</span><span>Track notifications</span><span>Discord Rich Presence</span></div>
+</div>
+<p class="foot"><b>Open source</b> · MIT · Built with Tauri</p>
+
+<div class="stage">
+  <div class="window player">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <nav><p>Home</p><p>Explore</p><p>Library</p></nav>
+    <div class="library">
+      <h2>Listen again</h2>
+      <div class="row">
+        <div><svg viewBox="0 0 100 100"><path fill="#E9DFC7" d="M0 0h100v100H0z"/><circle cx="50" cy="62" r="30" fill="#D9573B"/><path fill="#20385A" d="M0 62h100v38H0z"/></svg><b>Low Tide</b><small>Harbour Lights</small></div>
+        <div><svg viewBox="0 0 100 100"><path fill="#2C2A4A" d="M0 0h100v100H0z"/><g fill="none" stroke="#E7B7C8" stroke-width="5"><circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="26"/><circle cx="50" cy="50" r="40"/></g></svg><b>Paper Moons</b><small>Ada Wren</small></div>
+        <div><svg viewBox="0 0 100 100"><path fill="#F0B83E" d="M0 0h100v100H0z"/><path fill="#1D1D1B" d="M0 100L50 0v100zM50 100L100 0v100z"/></svg><b>Night Bus</b><small>The Late Shift</small></div>
+        <div><svg viewBox="0 0 100 100"><path fill="#7FA6A0" d="M0 0h100v100H0z"/><path fill="#F4EDE0" d="M20 20h60v60H20z"/></svg><b>Window Seat</b><small>Oslo June</small></div>
+      </div>
+      <h2>Quick picks</h2>
+      <div class="row">
+        <div><svg viewBox="0 0 100 100"><path fill="#B9412F" d="M0 0h100v100H0z"/><path fill="#F3D9B8" d="M0 50a50 50 0 0 1 100 0z"/></svg><b>Second Act</b></div>
+        <div><svg viewBox="0 0 100 100"><path fill="#DCE3E8" d="M0 0h100v100H0z"/><path fill="#3F6FB0" d="M15 0h14v100H15zM43 0h14v100H43zM71 0h14v100H71z"/></svg><b>Blue Hours</b></div>
+        <div><svg viewBox="0 0 100 100"><path fill="#513B56" d="M0 0h100v100H0z"/><circle cx="36" cy="50" r="24" fill="#F2A65A"/><circle cx="64" cy="50" r="24" fill="#F2A65A" opacity=".6"/></svg><b>Duet</b></div>
+        <div><svg viewBox="0 0 100 100"><path fill="#EBC9BB" d="M0 0h100v100H0z"/><path fill="#8C2F39" d="M0 0h50v50H0zM50 50h50v50H50z"/></svg><b>Chequers</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="window settings">
+    <div class="bar"><div class="lights"><i></i><i></i><i></i></div>Encore Settings</div>
+    <main>
+      <h3>Settings</h3>
+      <div class="set"><span><b>Notifications</b><small>Show a notification when the track changes</small></span><i></i></div>
+      <div class="set"><span><b>Discord Rich Presence</b><small>Show the current track on your Discord profile</small></span><i></i></div>
+      <div class="set"><span><b>Close to tray</b><small>Keep playing in the tray when the window is closed</small></span><i></i></div>
+      <div class="set"><span><b>Launch at startup</b><small>Start Encore when you log in</small></span><i class="off"></i></div>
+    </main>
+  </div>
+</div>
+</html>

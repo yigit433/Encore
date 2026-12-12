@@ -1,6 +1,6 @@
 [English](README.md) | **Türkçe**
 
-<img src="assets/logo.svg" alt="" width="128">
+![Encore: YouTube Music, tarayıcının dışında](assets/banner.png)
 
 # Encore
 
