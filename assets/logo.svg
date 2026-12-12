@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Encore</title>
+  <!-- An E whose stem and two dots form the musical repeat sign: play it again. -->
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B1D5E"/>
+      <stop offset="1" stop-color="#1B0E33"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#background)"/>
+  <path fill="#FFF3E0" d="M338 252H686a22 22 0 0 1 22 22V322a22 22 0 0 1 -22 22H444V466H500a22 22 0 0 1 22 22V536a22 22 0 0 1 -22 22H444V680H686a22 22 0 0 1 22 22V750a22 22 0 0 1 -22 22H338a22 22 0 0 1 -22 -22V274a22 22 0 0 1 22 -22Z"/>
+  <g fill="#FFB238">
+    <circle cx="652" cy="428" r="56"/>
+    <circle cx="652" cy="596" r="56"/>
+  </g>
+</svg>

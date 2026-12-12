@@ -74,6 +74,12 @@ impl ITrayController for TrayController {
             .tooltip("Encore")
             .menu(&menu)
             .on_menu_event(move |app, event| Self::on_menu_event(app, &*media, &event));
+        // The macOS menu bar expects a monochrome icon that it can tint.
+        #[cfg(target_os = "macos")]
+        {
+            tray = tray.icon_templated(tauri::include_image!("icons/tray.png"));
+        }
+        #[cfg(not(target_os = "macos"))]
         if let Some(icon) = self.app.default_window_icon() {
             tray = tray.icon(icon.clone());
         }

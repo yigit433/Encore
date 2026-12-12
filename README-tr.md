@@ -1,5 +1,7 @@
 [English](README.md) | **Türkçe**
 
+<img src="assets/logo.svg" alt="" width="128">
+
 # Encore
 
 Encore, YouTube Music için hafif, çapraz platform bir masaüstü istemcisidir.

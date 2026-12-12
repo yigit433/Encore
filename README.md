@@ -1,5 +1,7 @@
 **English** | [Türkçe](README-tr.md)
 
+<img src="assets/logo.svg" alt="" width="128">
+
 # Encore
 
 Encore is a lightweight, cross-platform desktop client for YouTube Music.
